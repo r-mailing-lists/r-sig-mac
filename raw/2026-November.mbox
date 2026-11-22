@@ -742,3 +742,41 @@ https://stat.ethz.ch/mailman/listinfo/r-sig-mac<https://stat.ethz.ch/mailman/lis
 	[[alternative HTML version deleted]]
 
 
+From md @end|ng |rom @und@ku@dk  Sat Nov 21 22:33:03 2026
+From: md @end|ng |rom @und@ku@dk (Matt Denwood)
+Date: Sat, 21 Nov 2026 21:33:03 +0000
+Subject: [R-SIG-Mac] Update of JAGS to version 5.0.2
+Message-ID: <9d809456bf714f15932ae5f4018f1b50@sund.ku.dk>
+
+Dear all
+
+As some of you will already know, the rjags package has been updated to version 5-5 on CRAN:  this has a system dependency on JAGS 5.x.y, and will fail to build against the JAGS 4.x.y installations that will currently be installed on build machines.  I opened an issue with the r-universe team to let them know (https://github.com/r-universe-org/help/issues/756#issuecomment-7064164170) and was advised to also post here to make sure that that everyone running macOS servers knows about the change.
+
+There are different installers available at https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/macOS/ - the default download for macOS is the combined installer (JAGS-5.0.2-universal.pkg), but for build systems I recommend you use one of the build-specific installers (e.g. JAGS-5.0.2-vecLib-single-universal.pkg) instead for three reasons:
+
+
+  1.
+They have a much smaller download size (particularly the single-arch builds)
+  2.
+Multi-threading within JAGS is disabled, so there won?t be issues with unexpected multi-core usage during package checks
+  3.  This installs JAGS 5.0.2 under /opt/jags and leaves the existing installation of JAGS 4.3.2 under /usr/local untouched, so that rjags_4-18 will continue to link to the same binary as it always has
+
+Apologies to those of you that have received this information several times via different channels - and even bigger apologies to anyone impacted by this that is hearing about it here for the first time.
+
+Best wishes,
+
+Matt
+
+
+Matthew Denwood BVMS PhD FHEA MRCVS
+Professor of Computational and Statistical Disease Modelling
+Department of Veterinary and Animal Sciences
+Faculty of Health and Medical Sciences
+University of Copenhagen
+
+
+
+
+	[[alternative HTML version deleted]]
+
+
